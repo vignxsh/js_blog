@@ -1,56 +1,51 @@
 # Tiny Tapeout project information
 project:
-  title:        ""      # Project title
-  author:       ""      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
-  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+  title: "Programmable Protocol Emulator"
+  author: "Your Name"
+  discord: ""
+  description: "General-purpose 16-bit programmable I/O protocol emulator ASIC (UART, SPI, I2C)"
+  language: "Verilog"
+  clock_hz: 50000000
 
-  # How many tiles your design occupies? A single tile is about 202x155 uM.
-  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2, 8x2, 3x4, 4x4, 5x4, 6x4 or 8x4
+  # Jane Street Competition 8x4 tile allocation
+  tiles: "8x4"
 
-  # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_example"
+  top_module: "tt_um_protocol_emu"
 
-  # List your project's source files here.
-  # Source files must be in ./src and you must list each source file separately, one per line.
-  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
   source_files:
     - "project.v"
 
-# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+# Pinout documentation for datasheet/website
 pinout:
-  # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
+  # Inputs (Host loader & control interface)
+  ui[0]: "Host Nibble D0"
+  ui[1]: "Host Nibble D1"
+  ui[2]: "Host Nibble D2"
+  ui[3]: "Host Nibble D3"
+  ui[4]: "Host Command[0]"
+  ui[5]: "Host Command[1]"
+  ui[6]: "Host Write Strobe"
+  ui[7]: "Run Enable"
 
-  # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  # Outputs (Dedicated protocol outputs)
+  uo[0]: "Protocol Out 0 (UART TX)"
+  uo[1]: "Protocol Out 1"
+  uo[2]: "Protocol Out 2"
+  uo[3]: "Protocol Out 3"
+  uo[4]: "Protocol Out 4"
+  uo[5]: "Protocol Out 5"
+  uo[6]: "Protocol Out 6"
+  uo[7]: "Protocol Out 7"
 
-  # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
-  uio[6]: ""
-  uio[7]: ""
+  # Bidirectional pins (Protocol I/O with PINDIRS)
+  uio[0]: "Protocol IO 0"
+  uio[1]: "Protocol IO 1"
+  uio[2]: "Protocol IO 2"
+  uio[3]: "Protocol IO 3"
+  uio[4]: "Protocol IO 4"
+  uio[5]: "Protocol IO 5"
+  uio[6]: "Protocol IO 6"
+  uio[7]: "Protocol IO 7"
 
 # Do not change!
 yaml_version: 6
