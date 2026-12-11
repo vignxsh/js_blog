@@ -182,10 +182,11 @@ def assemble(source: str) -> list[tuple[int, str]]:
 
 DEMO_UART_TX = """\
 ; Minimal UART TX (8x oversampled clock divider)
+    SET PINS, 1  [7]  ; Drive TX idle high before starting
 loop:
     PULL              ; Fetch next byte into OSR
-    SET PINS, 0  [7]  ; Start bit (low) for 8 cycles
     SET X, 7          ; 8 data bits (7 down to 0)
+    SET PINS, 0  [7]  ; Start bit (low) for 8 cycles
 bitloop:
     OUT PINS, 1  [6]  ; Shift 1 LSB to TX pin, hold 7 cycles (+1 JMP = 8)
     JMP X--, bitloop  ; Loop 8 times
